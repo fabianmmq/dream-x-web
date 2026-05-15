@@ -1,0 +1,376 @@
+/* ============================================================
+   FUENTES
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* Ruta original de la fuente Akira (la mantenemos por si decides volver a usarla en algún detalle) */
+@font-face {
+  font-family: 'Akira Expanded';
+  src: url('../assets/fonts/Akira-Expanded.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ============================================================
+   RESET Y BASE
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0B0B0B;
+  color: #FFFFFF;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+
+/* ============================================================
+   TIPOGRAFÍA DE DISPLAY
+   ============================================================ */
+
+.akira {
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #8B5CF6;
+  font-weight: 600;
+}
+
+.number-big {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 64px;
+  color: #8B5CF6;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+
+/* ============================================================
+   NAVEGACIÓN
+   ============================================================ */
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  color: #A78BFA;
+}
+
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+
+.btn-primary {
+  background: #8B5CF6;
+  color: #fff;
+  border: none;
+  padding: 16px 40px;
+  font-family: 'Barlow Condensed', 'Arial Black', sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background: #7C3AED;
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #A78BFA;
+  border: 1.5px solid #8B5CF6;
+  padding: 14px 36px;
+  font-family: 'Barlow Condensed', 'Arial Black', sans-serif;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-outline:hover {
+  background: #8B5CF6;
+  color: #fff;
+}
+
+.discord-btn {
+  display: block;
+  width: 100%;
+  background: #8B5CF6;
+  color: #fff;
+  border: none;
+  padding: 22px;
+  font-family: 'Barlow Condensed', 'Arial Black', sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, letter-spacing 0.3s;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+}
+
+.discord-btn:hover {
+  background: #7C3AED;
+  letter-spacing: 0.28em;
+}
+
+
+/* ============================================================
+   TARJETAS — PLAYER
+   ============================================================ */
+
+.player-card {
+  background: #111111;
+  border: 1px solid #2A2A2A;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Overlay de gradiente morado al hacer hover */
+.player-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.player-card:hover::before {
+  opacity: 1;
+}
+
+.player-card:hover {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.35), 0 0 60px rgba(139, 92, 246, 0.12);
+  transform: translateY(-4px);
+}
+
+/* Acento de esquina inferior derecha */
+.corner-accent::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  border-bottom: 2px solid #8B5CF6;
+  border-right: 2px solid #8B5CF6;
+}
+
+
+/* ============================================================
+   TARJETAS — VIDEO
+   ============================================================ */
+
+.video-card {
+  background: #111111;
+  border: 1px solid #1E1E1E;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.3s, transform 0.3s;
+  aspect-ratio: 16 / 9;
+}
+
+.video-card:hover {
+  border-color: #8B5CF6;
+  transform: scale(1.02);
+}
+
+.play-btn {
+  width: 52px;
+  height: 52px;
+  background: rgba(139, 92, 246, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.video-card:hover .play-btn {
+  transform: scale(1.15);
+  background: #8B5CF6;
+}
+
+
+/* ============================================================
+   BADGES Y ETIQUETAS
+   ============================================================ */
+
+.game-badge {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 5px 12px;
+  background: #8B5CF6;
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 4px 10px;
+  background: rgba(139, 92, 246, 0.15);
+  color: #A78BFA;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+
+/* ============================================================
+   ICONOS SOCIALES
+   ============================================================ */
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: #1E1E1E;
+  border: 1px solid #2A2A2A;
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.social-link:hover {
+  background: #8B5CF6;
+  color: #fff;
+  border-color: #8B5CF6;
+}
+
+
+/* ============================================================
+   UTILIDADES DE LAYOUT
+   ============================================================ */
+
+.divider-rule {
+  border: none;
+  border-top: 1px solid #1E1E1E;
+  margin: 0;
+}
+
+.stat-box {
+  border-left: 3px solid #8B5CF6;
+  padding: 8px 0 8px 16px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #1A1A1A;
+}
+
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 128px;
+  pointer-events: none;
+}
+
+.geo-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+
+/* ============================================================
+   ANIMACIONES
+   ============================================================ */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1;   }
+}
+
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.fade-up   { animation: fadeUp 0.8s ease forwards; }
+.fade-up-1 { animation: fadeUp 0.8s 0.10s ease both; }
+.fade-up-2 { animation: fadeUp 0.8s 0.25s ease both; }
+.fade-up-3 { animation: fadeUp 0.8s 0.40s ease both; }
+
+.hero-title-glow {
+  text-shadow: none;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .grid-3          { grid-template-columns: 1fr; }
+  .roster-grid     { grid-template-columns: 1fr !important; }
+  .hero-title      { font-size: clamp(52px, 14vw, 120px) !important; }
+  .two-col         { flex-direction: column !important; }
+  .nav-links       { display: none; }
+}
